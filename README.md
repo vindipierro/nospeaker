@@ -67,6 +67,8 @@ cd nospeaker
 ./nospeaker --touch                  play the trackpad until Ctrl-C
 ./nospeaker --yt "<url>"             play audio from a YouTube video
 
+./nospeaker --file "song.mp3"         play a local audio file
+
 --dark                               white on black
 --plain                              no visuals, plain text
 --external                           play through an external Magic Trackpad
@@ -75,6 +77,8 @@ cd nospeaker
 In `--touch` mode, slide left/right for pitch, up/down for vibrato, and vary finger contact for volume. No click is needed. Lift your finger to stop the sound; touch again to resume. There is no demo or time limit. Press Ctrl-C to exit. The original demo retains its timed instrument segment. `--touch` works with `--external`, but cannot be combined with `--sweep`, `--yt` or spoken text.
 
 For `--yt`, install `yt-dlp` and `ffmpeg` (`brew install yt-dlp ffmpeg`), then pass a quoted YouTube URL. Audio is converted to haptic tones, not played through the speakers. Use audio you have permission to download. The implementation is adapted from [Wiktorxd-1's upstream PR #27](https://github.com/os6/nospeaker/pull/27).
+
+`--file` reads local audio using macOS AVFoundation and Accelerate, with no additional dependencies. Common formats include WAV, MP3, M4A, AIFF and supported FLAC files. Quote paths containing spaces, or drag a file from Finder into Terminal after typing `./nospeaker --file `. The audio is analysed before playback; press Ctrl-C to stop. Only the strongest frequencies in the motor’s usable band are reproduced, so music will sound approximate rather than like a normal speaker. The original file is not modified.
 
 ## 04 / needs
 
